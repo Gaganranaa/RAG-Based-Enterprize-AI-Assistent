@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="brand-icon">✦</div>
+        <p class="eyebrow">KNOWLEDGE AT YOUR FINGERTIPS</p>
+        <h1>Enterprise AI</h1>
+        <p class="muted">Ask questions. Find answers in your documents.</p>
+
+        <div class="auth-switch">
+            <a class="{{ 'active' if mode == 'login' else '' }}"
+               href="{{ url_for('login') }}">Sign in</a>
+            <a class="{{ 'active' if mode == 'register' else '' }}"
+               href="{{ url_for('register') }}">Create account</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="username">Username</label>
+            <input id="username" name="username" required
+                   minlength="3" maxlength="40" autocomplete="username"
+                   placeholder="Enter your username">
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required
+                   autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}"
+                   placeholder="Enter your password">
+
+            {% if mode == 'register' %}
+                <label for="confirm_password">Confirm password</label>
+                <input id="confirm_password" name="confirm_password"
+                       type="password" required minlength="10"
+                       autocomplete="new-password"
+                       placeholder="Re-enter your password">
+            {% endif %}
+
+            <button class="primary-button full-width" type="submit">
+                {{ 'Sign in to workspace' if mode == 'login' else 'Create account' }}
+            </button>
+        </form>
+
+        <p class="small muted">
+            New accounts have employee access by default.
+        </p>
+    </main>
+</body>
+</html>

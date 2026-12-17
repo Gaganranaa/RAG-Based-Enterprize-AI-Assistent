@@ -1,0 +1,8 @@
+Flask
+python-dotenv
+google-genai
+pypdf
+sentence-transformers
+numpy
+Pillow
+PyMuPDF

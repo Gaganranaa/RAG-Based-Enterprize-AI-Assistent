@@ -1,0 +1,744 @@
+:root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #20283a;
+    --muted: #778197;
+    --primary: #5b5bd6;
+    --primary-dark: #4444b6;
+    --border: #e7eaf2;
+    --sidebar: #171a2c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+h2 {
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: 12px;
+}
+
+.eyebrow {
+    margin-bottom: 6px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.brand-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border-radius: 16px;
+    background: #eeeeff;
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.small-icon {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    vertical-align: middle;
+    font-size: 20px;
+    border-radius: 10px;
+}
+
+/* Login and registration */
+
+.auth-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(circle at top left, #e5e7ff, transparent 45%),
+                var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 36px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 20px 60px #252c4810;
+}
+
+.auth-card h1 {
+    margin-top: 18px;
+}
+
+.auth-switch {
+    display: flex;
+    gap: 8px;
+    margin: 25px 0;
+    padding: 5px;
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.auth-switch a {
+    flex: 1;
+    padding: 10px;
+    border-radius: 9px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.auth-switch a.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 2px 8px #10182810;
+    font-weight: 700;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #5b5bd619;
+}
+
+.primary-button, .secondary-button, .danger-button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 650;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+}
+
+.secondary-button:hover {
+    background: #f7f7ff;
+}
+
+.danger-button {
+    background: #fff0f0;
+    color: #c53d4b;
+}
+
+/* Alerts */
+
+.alert {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.alert.success {
+    background: #e8f8ef;
+    color: #17663b;
+}
+
+.alert.error {
+    background: #fff0f0;
+    color: #a62939;
+}
+
+.alert.warning {
+    background: #fff6df;
+    color: #865a00;
+}
+
+/* Main layout */
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex: 0 0 245px;
+    flex-direction: column;
+    height: 100vh;
+    padding: 24px 16px;
+    background: var(--sidebar);
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    margin: 0 8px 42px;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.sidebar-label {
+    margin: 0 12px 12px;
+    color: #8b91a8;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+.nav-link {
+    display: block;
+    margin: 3px 0;
+    padding: 12px;
+    border-radius: 10px;
+    color: #c3c8d8;
+    font-size: 14px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #2c2d4a;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 4px;
+    border-top: 1px solid #33364b;
+}
+
+.avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 12px;
+    background: #494a76;
+    font-weight: 700;
+}
+
+.user-chip strong, .user-chip small {
+    display: block;
+}
+
+.user-chip strong {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.user-chip small {
+    margin-top: 3px;
+    color: #a5abc0;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #42445a;
+    border-radius: 9px;
+    background: transparent;
+    color: #e2e4ef;
+}
+
+.main-content {
+    width: min(1500px, 100%);
+    min-width: 0;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.topbar, .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar {
+    margin-bottom: 25px;
+}
+
+.role-pill {
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #e9eaff;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Metrics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card, .panel {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 5px 20px #222b4505;
+}
+
+.stat-card {
+    padding: 20px;
+}
+
+.stat-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 11px;
+    background: #eeeeff;
+    color: var(--primary);
+}
+
+.stat-card p {
+    margin: 16px 0 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    margin-bottom: 0;
+    font-size: 29px;
+}
+
+/* Panels and chat */
+
+.panel {
+    margin-bottom: 22px;
+    padding: 24px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading p {
+    margin-bottom: 0;
+}
+
+.chat-messages {
+    display: flex;
+    min-height: 230px;
+    max-height: 480px;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+}
+
+.welcome-message {
+    margin: auto;
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.welcome-message .brand-icon {
+    margin: 0 auto 14px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 13px 16px;
+    border-radius: 13px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #eeeeff;
+}
+
+.message.assistant {
+    align-self: flex-start;
+    border: 1px solid var(--border);
+    background: #fafbfe;
+}
+
+.message strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+    color: var(--primary);
+}
+
+.chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.chat-form textarea {
+    resize: vertical;
+    min-height: 48px;
+    max-height: 150px;
+}
+
+.chat-form button {
+    flex-shrink: 0;
+    min-height: 46px;
+}
+
+.chat-form button:disabled {
+    cursor: wait;
+    opacity: .6;
+}
+
+/* Upload, tables, footer */
+
+.upload-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-form input {
+    max-width: 500px;
+}
+
+.search-input {
+    max-width: 240px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+th {
+    background: #f8f9fc;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 190px;
+}
+
+.inline-form select {
+    min-width: 105px;
+    padding: 8px;
+}
+
+.inline-form button {
+    padding: 8px 10px;
+}
+
+footer {
+    padding: 16px 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar {
+        flex-basis: 205px;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .app-shell {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 14px;
+    }
+
+    .brand {
+        margin: 0 8px 15px;
+    }
+
+    .sidebar-label, .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .section-heading, .upload-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-input {
+        max-width: none;
+    }
+
+    .chat-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .chat-form button {
+        width: 100%;
+    }
+
+    .message {
+        max-width: 100%;
+    }
+
+    .auth-card {
+        padding: 24px;
+    }
+}
+
+/* =========================================
+   IMAGE UPLOAD AND IMAGE LIBRARY
+========================================= */
+
+/* Chat image attachment preview */
+
+.chat-attachment {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.chat-attachment-preview {
+    display: block;
+    width: auto;
+    max-width: 260px;
+    max-height: 220px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+}
+
+.chat-attachment small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Chat image selection controls */
+
+#chat-image-input {
+    display: none;
+}
+
+#chat-image-name {
+    max-width: 220px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#remove-chat-image {
+    display: none;
+    padding: 8px 12px;
+    border: 1px solid #f2d5d8;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #c53d4b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Image upload section */
+
+#images .upload-form {
+    flex-wrap: wrap;
+}
+
+#images .upload-form input[type="file"] {
+    max-width: 500px;
+    padding: 10px;
+    background: #fafbff;
+}
+
+#images .upload-form button {
+    flex-shrink: 0;
+}
+
+/* Image library thumbnails */
+
+.library-image,
+.image-thumbnail {
+    display: block;
+    width: 85px;
+    height: 65px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #f8f9fc;
+    object-fit: cover;
+}
+
+/* Image library table */
+
+#images-table td {
+    padding: 15px 12px;
+}
+
+#images-table .danger-button {
+    white-space: nowrap;
+}
+
+/* Image upload hover effects */
+
+#images .upload-form input[type="file"]:hover {
+    border-color: var(--primary);
+}
+
+/* Responsive image previews */
+
+@media (max-width: 700px) {
+    .chat-attachment-preview {
+        max-width: 100%;
+        max-height: 190px;
+    }
+
+    #chat-image-name {
+        max-width: 100%;
+    }
+
+    #images .upload-form input[type="file"] {
+        max-width: 100%;
+    }
+
+    .library-image,
+    .image-thumbnail {
+        width: 70px;
+        height: 55px;
+    }
+}

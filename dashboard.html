@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Enterprise AI | Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon small-icon">✦</span>
+            Enterprise AI
+        </div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <a class="nav-link active" href="{{ url_for('dashboard') }}">▦ &nbsp; Dashboard</a>
+        <a class="nav-link" href="#assistant">✧ &nbsp; AI Assistant</a>
+        <a class="nav-link" href="#documents">▤ &nbsp; Documents</a>
+        <a class="nav-link" href="#images">▧ &nbsp; Image Library</a>
+
+        {% if user.role == 'admin' %}
+            <a class="nav-link" href="#users">♙ &nbsp; User Management</a>
+        {% endif %}
+
+        <div class="sidebar-bottom">
+            <div class="user-chip">
+                <div class="avatar">{{ user.username[0]|upper }}</div>
+                <div>
+                    <strong>{{ user.username }}</strong>
+                    <small>{{ user.role|title }}</small>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button class="logout-button" type="submit">Sign out ↗</button>
+            </form>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR KNOWLEDGE WORKSPACE</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <span class="role-pill">{{ user.role|title }} access</span>
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span class="stat-icon">▤</span>
+                <p>Indexed documents</p>
+                <h2>{{ stats.documents }}</h2>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">⌘</span>
+                <p>Searchable passages</p>
+                <h2>{{ stats.chunks }}</h2>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">▧</span>
+                <p>Uploaded images</p>
+                <h2>{{ stats.images }}</h2>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">✧</span>
+                <p>Chat sessions</p>
+                <h2>{{ stats.chats }}</h2>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">♙</span>
+                <p>Registered users</p>
+                <h2>{{ stats.users }}</h2>
+            </article>
+
+        </section>
+
+
+        <!-- AI ASSISTANT -->
+        <section class="panel assistant-panel" id="assistant">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DOCUMENT AND IMAGE INTELLIGENCE</p>
+                    <h2>AI Knowledge Assistant</h2>
+                    <p class="muted">
+                        Ask questions about PDFs or attach an image for AI analysis.
+                    </p>
+                </div>
+
+                <button id="new-chat-button" class="secondary-button" type="button">
+                    + New chat
+                </button>
+            </div>
+
+
+            <div id="chat-messages" class="chat-messages" aria-live="polite">
+                <div class="welcome-message">
+                    <div class="brand-icon">✧</div>
+                    <h3>What would you like to know?</h3>
+                    <p class="muted">
+                        Ask questions about your documents or upload an image
+                        to understand its contents.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- CHAT FORM -->
+            <form id="chat-form" class="chat-form" enctype="multipart/form-data">
+
+                <textarea
+                    id="question-input"
+                    name="question"
+                    rows="2"
+                    maxlength="2000"
+                    placeholder="Ask about your documents or attached image..."
+                ></textarea>
+
+                <div class="chat-attachment">
+                    <label for="chat-image-input" class="secondary-button">
+                        <span>＋</span> Attach image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="chat-image-input"
+                        name="image"
+                        accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                        hidden
+                    >
+
+                    <span id="chat-image-name" class="small muted">
+                        No image selected
+                    </span>
+
+                    <button
+                        type="button"
+                        id="remove-chat-image"
+                        class="danger-button"
+                        hidden
+                    >
+                        Remove
+                    </button>
+                </div>
+
+                <button
+                    class="primary-button"
+                    type="submit"
+                    id="send-button"
+                >
+                    Ask AI ↑
+                </button>
+
+            </form>
+
+            <p class="small muted">
+                AI answers can be incorrect. Verify important information
+                in the source documents.
+            </p>
+
+        </section>
+
+
+        <!-- PDF UPLOAD -->
+        {% if user.role in ['admin', 'manager'] %}
+
+        <section class="panel" id="upload">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BUILD YOUR KNOWLEDGE BASE</p>
+                    <h2>Upload a PDF</h2>
+                    <p class="muted">
+                        Maximum 15 MB per file. PDF documents can be indexed
+                        for question answering.
+                    </p>
+                </div>
+            </div>
+
+            <form
+                method="POST"
+                action="{{ url_for('upload') }}"
+                enctype="multipart/form-data"
+                class="upload-form"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <input
+                    type="file"
+                    name="document"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <button class="primary-button" type="submit">
+                    Upload and index
+                </button>
+            </form>
+
+        </section>
+
+
+        <!-- IMAGE UPLOAD -->
+        <section class="panel" id="image-upload">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">VISUAL KNOWLEDGE PROCESSING</p>
+                    <h2>Upload an Image</h2>
+                    <p class="muted">
+                        Upload PNG, JPG or JPEG images. Gemini will analyze
+                        their contents and save the descriptions.
+                    </p>
+                </div>
+            </div>
+
+            <form
+                method="POST"
+                action="{{ url_for('upload_image') }}"
+                enctype="multipart/form-data"
+                class="upload-form"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <input
+                    type="file"
+                    name="image"
+                    accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+                    required
+                >
+
+                <button class="primary-button" type="submit">
+                    Upload and analyze
+                </button>
+            </form>
+
+            <p class="small muted">
+                Maximum image size: 15 MB.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- DOCUMENT LIBRARY -->
+        <section class="panel" id="documents">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">KNOWLEDGE BASE</p>
+                    <h2>Indexed Documents</h2>
+                </div>
+
+                <input
+                    id="document-search"
+                    class="search-input"
+                    placeholder="Search documents..."
+                >
+            </div>
+
+            <div class="table-wrap">
+                <table id="documents-table">
+
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Uploaded by</th>
+                            <th>Passages</th>
+                            <th>Uploaded at</th>
+                            {% if user.role == 'admin' %}
+                                <th>Action</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for doc in documents %}
+                        <tr>
+                            <td>{{ doc.filename }}</td>
+                            <td>{{ doc.uploader or 'Unknown' }}</td>
+                            <td>{{ doc.chunk_count }}</td>
+                            <td>{{ doc.uploaded_at }}</td>
+
+                            {% if user.role == 'admin' %}
+                            <td>
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('remove_document', document_id=doc.id) }}"
+                                    onsubmit="return confirm('Remove this document from the searchable database?')"
+                                >
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                                    <button class="danger-button" type="submit">
+                                        Remove
+                                    </button>
+                                </form>
+                            </td>
+                            {% endif %}
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="muted">
+                                No documents indexed yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- IMAGE LIBRARY -->
+        <section class="panel" id="images">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">VISUAL KNOWLEDGE BASE</p>
+                    <h2>Image Library</h2>
+                    <p class="muted">
+                        Images analyzed and stored in your enterprise knowledge base.
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table id="images-table">
+
+                    <thead>
+                        <tr>
+                            <th>Preview</th>
+                            <th>Image name</th>
+                            <th>Uploaded by</th>
+                            <th>Uploaded at</th>
+                            {% if user.role == 'admin' %}
+                                <th>Action</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for image in images %}
+                        <tr>
+                            <td>
+                                <img
+                                    src="{{ url_for('view_image', image_id=image.id) }}"
+                                    alt="{{ image.original_filename }}"
+                                    class="library-image"
+                                    loading="lazy"
+                                >
+                            </td>
+
+                            <td>{{ image.original_filename }}</td>
+                            <td>{{ image.uploader or 'Unknown' }}</td>
+                            <td>{{ image.uploaded_at }}</td>
+
+                            {% if user.role == 'admin' %}
+                            <td>
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('remove_image', image_id=image.id) }}"
+                                    onsubmit="return confirm('Delete this image?')"
+                                >
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                                    <button class="danger-button" type="submit">
+                                        Remove
+                                    </button>
+                                </form>
+                            </td>
+                            {% endif %}
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td
+                                colspan="{{ 5 if user.role == 'admin' else 4 }}"
+                                class="muted"
+                            >
+                                No images uploaded yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- USER MANAGEMENT -->
+        {% if user.role == 'admin' %}
+
+        <section class="panel" id="users">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ACCESS CONTROL</p>
+                    <h2>User Management</h2>
+                    <p class="muted">
+                        Administrators can grant manager access.
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Created</th>
+                            <th>Update role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for account in users %}
+                        <tr>
+                            <td>{{ account.username }}</td>
+                            <td>{{ account.role|title }}</td>
+                            <td>{{ account.created_at }}</td>
+
+                            <td>
+                                {% if account.role != 'admin' %}
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('update_role') }}"
+                                    class="inline-form"
+                                >
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="hidden" name="user_id" value="{{ account.id }}">
+
+                                    <select name="role">
+                                        <option
+                                            value="employee"
+                                            {{ 'selected' if account.role == 'employee' else '' }}
+                                        >
+                                            Employee
+                                        </option>
+
+                                        <option
+                                            value="manager"
+                                            {{ 'selected' if account.role == 'manager' else '' }}
+                                        >
+                                            Manager
+                                        </option>
+                                    </select>
+
+                                    <button class="secondary-button" type="submit">
+                                        Save
+                                    </button>
+                                </form>
+
+                                {% else %}
+                                    Protected
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <footer>
+            Enterprise AI Assistant · Built with Flask, SQLite and Gemini
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>
